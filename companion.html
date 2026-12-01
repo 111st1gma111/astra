@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="280" height="400"></canvas>
+<script>
+// Оригинальный персонаж «Лайра», рисуется векторно — лёгкий по нагрузке (~20 кадр/с).
+const c = document.getElementById('c'), g = c.getContext('2d');
+let anim = 'idle', t0 = 0, animUntil = 0, lastBlink = 0, blinking = 0;
+window.api.onAnim((n) => { anim = n; animUntil = performance.now() + (n === 'dance' ? 6000 : 2500); });
+function ell(x, y, rx, ry, col) { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); }
+function limb(x1, y1, x2, y2, w, col) { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+function draw(now) {
+  const t = now / 1000; g.clearRect(0, 0, 280, 400);
+  if (now > animUntil) anim = 'idle';
+  const dancing = anim === 'dance', waving = anim === 'wave';
+  const bob = Math.sin(t * (dancing ? 6 : 1.6)) * (dancing ? 7 : 2);
+  const sway = dancing ? Math.sin(t * 3) * 14 : Math.sin(t * 0.8) * 2;
+  g.save(); g.translate(140 + sway, 40 + bob);
+  ell(0, 330, 42, 8, '#0003');                                  // тень
+  limb(-12, 250, -14 - (dancing ? Math.sin(t*6)*8 : 0), 320, 11, '#f6d9c4'); limb(12, 250, 14 + (dancing ? Math.sin(t*6+3)*8 : 0), 320, 11, '#f6d9c4');
+  ell(-14, 326, 14, 7, '#7a5cff'); ell(14, 326, 14, 7, '#7a5cff'); // обувь
+  g.fillStyle = '#2b2d42'; g.beginPath(); g.roundRect(-24, 195, 48, 62, 8); g.fill();        // юбка/шорты
+  g.fillStyle = '#7a5cff'; g.beginPath(); g.roundRect(-26, 130, 52, 74, 12); g.fill();       // куртка
+  g.fillStyle = '#f4f0ff'; g.fillRect(-4, 134, 8, 66);
+  const ra = waving || dancing ? -2.4 + Math.sin(t * 9) * 0.5 : 0.35;                          // правая рука
+  limb(24, 142, 24 + Math.sin(ra) * 50, 142 + Math.cos(ra) * -50 * -1 * (waving||dancing ? -1 : 1), 10, '#f6d9c4');
+  limb(-24, 142, -24 - (dancing ? 30 + Math.sin(t*6)*14 : 8), 142 + (dancing ? 10 : 50), 10, '#f6d9c4');
+  ell(0, 78, 46, 50, '#ffb86b');                                                                // волосы-фон
+  ell(0, 86, 34, 38, '#f6d9c4');                                                                // лицо
+  g.fillStyle = '#ffb86b'; g.beginPath(); g.moveTo(-40, 70); g.quadraticCurveTo(0, 20, 40, 70); g.quadraticCurveTo(10, 56, -10, 66); g.quadraticCurveTo(-26, 58, -40, 70); g.fill(); // чёлка
+  if (now - lastBlink > 3200) { lastBlink = now; blinking = now + 140; }
+  const eyeH = now < blinking ? 1.5 : 7;
+  ell(-13, 88, 5, eyeH, '#3a2f6b'); ell(13, 88, 5, eyeH, '#3a2f6b');
+  g.strokeStyle = '#c0605a'; g.lineWidth = 2; g.beginPath(); g.arc(0, 102, dancing ? 7 : 4, 0.1, Math.PI - 0.1); g.stroke();
+  ell(-22, 98, 5, 3, '#ff9aa266'); ell(22, 98, 5, 3, '#ff9aa266');
+  g.restore();
+  setTimeout(() => requestAnimationFrame(draw), 45);
+}
+requestAnimationFrame(draw);
+</script></body></html>

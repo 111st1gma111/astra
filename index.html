@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:">
+<title>Lyra</title><link rel="stylesheet" href="style.css"></head>
+<body data-theme="cream">
+<nav id="tabs">
+  <button data-tab="home" class="on">Главная</button><button data-tab="cmds">Команды</button>
+  <button data-tab="model">Модель</button><button data-tab="voice">Голос</button>
+  <button data-tab="ai">ИИ</button><button data-tab="plugins">Плагины</button>
+  <button data-tab="settings">Настройки</button>
+</nav>
+<main>
+<section id="home" class="tab on">
+  <h1>Lyra<span>✦</span></h1><p class="muted" id="hello">Ну что, начнём?</p>
+  <div id="chat"></div>
+  <div class="bar"><input id="msg" placeholder="Спроси о чём угодно или скажи команду…" autocomplete="off">
+    <button id="mic" title="Голос (F9)">🎤</button><button id="send" class="accent">↑</button></div>
+</section>
+
+<section id="cmds" class="tab">
+  <h2>Команды без кода</h2>
+  <div class="split"><div id="cmdList"></div>
+  <div id="cmdEdit"><p class="muted">Выберите команду или создайте новую.</p></div></div>
+</section>
+
+<section id="model" class="tab">
+  <h2>Компаньон на рабочем столе</h2>
+  <label class="row"><input type="checkbox" id="compOn"> Включить компаньона</label>
+  <div class="cards" id="anims"></div>
+  <p class="muted">Компаньон — прозрачное окно поверх всех окон, клики проходят сквозь него. Работает с ~20 кадр/с.</p>
+</section>
+
+<section id="voice" class="tab">
+  <h2>Настройки голоса</h2>
+  <div class="card"><b>Слово-активатор</b><input id="wake" placeholder="лайра"></div>
+  <div class="card"><b>Push-to-Talk</b><input id="ptt" placeholder="F9"></div>
+  <div class="card"><b>Озвучка (TTS)</b>
+    <select id="voiceName"></select>
+    <label>Скорость <input type="range" id="rate" min="0.5" max="2" step="0.1"></label>
+    <label>Громкость <input type="range" id="vol" min="0" max="1" step="0.05"></label>
+    <button id="testVoice">Проверить</button></div>
+</section>
+
+<section id="ai" class="tab">
+  <h2>Настройки ИИ</h2>
+  <p class="muted">Необязательно. Без ключа работают все команды — «без интернета и без ИИ».</p>
+  <div class="card"><b>Провайдер (любой OpenAI-совместимый API)</b>
+    <input id="aiUrl" placeholder="https://api.openai.com/v1">
+    <input id="aiKey" type="password" placeholder="API-ключ">
+    <input id="aiModel" placeholder="Модель"></div>
+  <div class="card"><b>Личность</b><textarea id="aiPersona" rows="4"></textarea></div>
+</section>
+
+<section id="plugins" class="tab">
+  <h2>Плагины</h2>
+  <p class="muted">Каждый плагин — набор готовых команд. Нажмите «Установить» — они появятся во вкладке «Команды».</p>
+  <div id="pluginList"></div>
+</section>
+
+<section id="settings" class="tab">
+  <h2>Настройки</h2>
+  <div class="card"><b>Тема</b><div class="themes">
+    <button data-theme="cream">Бумага</button><button data-theme="graphite">Графит</button><button data-theme="dusk">Дымка</button></div>
+    <label>Акцентный цвет <input type="color" id="accent"></label></div>
+  <div class="card"><b>Discord</b>
+    <p class="muted">Lyra показывается в вашем статусе Discord («Играет в Lyra»). Вставьте Application ID из discord.com/developers → New Application.</p>
+    <input id="discordId" placeholder="Application ID (числа)"></div>
+  <button id="saveAll" class="accent">Сохранить</button> <span id="saved" class="muted"></span>
+</section>
+</main>
+<footer><span class="chip" id="chipAI">AI</span><span class="chip" id="chipSTT">STT</span><span class="chip on" id="chipTTS">TTS</span></footer>
+<script src="app.js"></script>
+</body></html>
